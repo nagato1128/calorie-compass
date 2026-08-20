@@ -1,0 +1,12 @@
+{
+  "name": "カロリーコンパス",
+  "short_name": "カロリーコンパス",
+  "description": "食べたものと体重を1日1分で記録するアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0f766e",
+  "lang": "ja",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

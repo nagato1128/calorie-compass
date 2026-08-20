@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>カロリーコンパス｜食べたものと体重を、1日1分で記録</title>
+<meta name="description" content="食べたものを選ぶだけで1日のカロリーとPFCを自動計算。体重の推移もグラフでわかる無料の記録アプリ。登録不要・インストール不要、データは端末内だけに保存されます。">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="カロリーコンパス">
+<meta property="og:description" content="食べたものと体重を、1日1分で記録。">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="カロリーコンパス">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap">
+    <div class="logo">
+      <div class="logo-mark">📗</div>
+      <div>
+        <div class="logo-txt">カロリーコンパス</div>
+        <div class="logo-sub">食べたものと体重を、1日1分で</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" data-act="theme" title="表示を切り替える" aria-label="表示を切り替える">🌗</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="view-today"></section>
+  <section class="view" id="view-weight" hidden></section>
+  <section class="view" id="view-review" hidden></section>
+  <section class="view" id="view-settings" hidden></section>
+
+  <p class="foot">
+    栄養の数値は概算です。お店や作り方で前後します。<br>
+    記録はこの端末の中だけに保存され、どこにも送信されません。<br>
+    治療中・食事制限のある方は、医師や管理栄養士の指示を優先してください。
+  </p>
+</main>
+
+<nav class="tabbar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-act="tab" data-v="today"    aria-selected="true"><i>📝</i>きょう</button>
+    <button class="tab" role="tab" data-act="tab" data-v="weight"   aria-selected="false"><i>⚖️</i>体重</button>
+    <button class="tab" role="tab" data-act="tab" data-v="review"   aria-selected="false"><i>📊</i>ふりかえり</button>
+    <button class="tab" role="tab" data-act="tab" data-v="settings" aria-selected="false"><i>⚙️</i>設定</button>
+  </div>
+</nav>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="食べたものを追加">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">追加</h2>
+      <div class="spacer"></div>
+      <button class="icon-btn" data-act="closeAdd" aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./assets/foods.js"></script>
+<script src="./assets/ingredients.js"></script>
+<script src="./assets/recipes.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
